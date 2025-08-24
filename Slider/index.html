@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+		<title>jQuery Slider Project</title>
+
+		<!--===== fav icon =====-->
+		<link rel="icon" href="img/fav.icon">
+
+
+		<style type="text/css">
+		body {
+			font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+			font-size: 14px;
+			background: #1d7bb6;
+			text-align: center;
+			overflow-x: hidden;
+		}
+
+		.jR3DCarouselGallery,.jR3DCarouselGalleryCustomeTemplate {
+			margin: 0 auto; /* optional - if want to center align */
+		}
+		</style>
+		<style>
+		.jR3DCarouselGalleryCustomeTemplate .captions{
+			position: relative;
+			padding: 4px 0;
+			bottom: 27px;
+			background: #ec1c8e;
+			display:block			
+		}
+		.jR3DCarouselGalleryCustomeTemplate a{
+			text-decoration: none;			
+		}
+		</style>
+
+		<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.8.0/jquery-1.8.0.min.js"></script>
+		<script type="text/javascript" src="dist/jR3DCarousel.min.js"></script>
+		<!-- <script type="text/javascript" src="src/jR3DCarousel.js"></script> -->
+
+		<script type="text/javascript">
+		$(document).ready(function(){
+			var slideImages = [ {src: 'https://i.ibb.co.com/hxFqMLj8/wev-design.jpg'},
+			              		{src: 'https://i.ibb.co.com/j9DMvQS5/web-development.jpg'},
+			              		{src: 'https://i.ibb.co.com/CpwdjjyR/which-development.jpg'},
+			              		{src: 'https://i.ibb.co.com/Kcbk99cC/programming-background.jpg'},
+			              		{src: 'https://i.ibb.co.com/k6vkVQLc/Web-design.jpg'} ]
+			//var jR3DCarousel;
+			
+			jR3DCarousel = $('.jR3DCarouselGallery').jR3DCarousel({
+				width: 470, 		/* largest allowed width */
+				height: 272, 		/* largest allowed height */
+				slides: slideImages /* array of images source */
+			});
+			
+			var carouselCustomeTemplateProps =  {
+			 		  width: 470, 				/* largest allowed width */
+					  height: 272, 				/* largest allowed height */
+					  slideLayout : 'fill',     /* "contain" (fit according to aspect ratio), "fill" (stretches object to fill) and "cover" (overflows box but maintains ratio) */
+					  animation: 'slide3D', 	/* slide | scroll | fade | zoomInSlide | zoomInScroll */
+					  animationCurve: 'ease',
+					  animationDuration: 1900,
+					  animationInterval: 2000,
+					  slideClass: 'jR3DCarouselCustomSlide',
+					  autoplay: false,
+					  controls: true,			/* control buttons */
+					  navigation: ''			/* circles | squares | '' */,
+					  perspective: 2200,
+					  rotationDirection: 'ltr',
+					  onSlideShow: slideShownCallback
+						  
+				}
+			function slideShownCallback($slide){
+				console.log("Slide shown: ", $slide.find('img').attr('src'))
+			}
+
+			jR3DCarouselCustomeTemplate = $('.jR3DCarouselGalleryCustomeTemplate').jR3DCarousel(carouselCustomeTemplateProps);
+
+		  })
+		</script>
+
+	</head>
+
+	<body>
+		<div class="container">
+			<h1>Welcome To Our Website!</h1>
+			<h2>This Is Slider Project</h2>
+			<h3>Auto Slider</h3>
+			<div class="jR3DCarouselGallery"></div>
+			<br /> <br />
+			<br /> <br />
+			
+			<h2>Click To Slide</h2>
+			<div class="jR3DCarouselGalleryCustomeTemplate">
+				<div class="jR3DCarouselCustomSlide">
+					<img src="https://i.ibb.co.com/hxFqMLj8/wev-design.jpg" />
+					<div class="captions">Website Design</div>
+				</div>
+				<div class="jR3DCarouselCustomSlide">
+					<a href="http://vinayakjadhav.github.io/jR3DCarousel/" target="_blank">
+						<img src="https://i.ibb.co.com/j9DMvQS5/web-development.jpg" />
+						<span class="captions">Website Development</span>
+					</a>				
+				</div>
+				<div class="jR3DCarouselCustomSlide">
+					<img src="https://i.ibb.co.com/CpwdjjyR/which-development.jpg" />
+					<div class="captions">Web Programing</div>
+				</div>
+				<div class="jR3DCarouselCustomSlide">
+					<img src="https://i.ibb.co.com/Kcbk99cC/programming-background.jpg" />
+					<div class="captions">Coding</div>
+				</div>
+				<div class="jR3DCarouselCustomSlide">
+					<img src="https://i.ibb.co.com/k6vkVQLc/Web-design.jpg" />
+					<div class="captions">Group Work</div>
+				</div>
+			</div>
+			<br /> <br />
+			<br /> <br />
+		</div>
+	</body>
+</html>
